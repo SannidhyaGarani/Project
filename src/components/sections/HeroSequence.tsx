@@ -11,6 +11,7 @@ interface HeroSequenceProps {
 export function HeroSequence({ reducedMotion }: HeroSequenceProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [paused, setPaused] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -26,26 +27,38 @@ export function HeroSequence({ reducedMotion }: HeroSequenceProps) {
   }, [reducedMotion, paused]);
 
   const isPlaying = !reducedMotion && !paused;
+  const showPlaceholder = reducedMotion || !videoReady;
 
   return (
     <section
       id="top"
-      aria-label="Green Minds India — Redefining living without plastic"
+      aria-label="Shrivana Eco Packaging — Redefining living without plastic"
       className="relative w-full overflow-hidden border-b border-[#132a1e]/12 bg-[#faf8f2]"
     >
-      {/* Full-Website-Width Video Stage */}
+      {/* Full-Website-Width Video Stage with Pixabay Leaf Placeholder Until Loaded */}
       <div className="relative z-0 h-[44vh] min-h-[290px] w-full overflow-hidden sm:h-[48vh] sm:min-h-[340px] lg:absolute lg:inset-0 lg:h-full">
         <video
           ref={videoRef}
           src={siteContent.hero.videoUrl}
-          poster={siteContent.hero.fallbackImage}
+          poster={siteContent.hero.loadingImage}
           autoPlay={!reducedMotion}
           muted
           loop
           playsInline
           preload="auto"
-          aria-label="Green Minds India compostable packaging hero video"
+          onCanPlay={() => setVideoReady(true)}
+          onPlaying={() => setVideoReady(true)}
+          aria-label="Shrivana Eco Packaging compostable packaging hero video"
           className="h-full w-full object-cover"
+        />
+
+        {/* Pixabay image stays visible until the hero video is loaded (or in reduced-motion mode) */}
+        <img
+          src={siteContent.hero.loadingImage}
+          alt="Fresh green foliage — Shrivana Eco Packaging hero backdrop"
+          className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
+            showPlaceholder ? "opacity-100" : "opacity-0"
+          }`}
         />
 
         <div

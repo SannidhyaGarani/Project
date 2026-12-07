@@ -112,7 +112,7 @@ export function EnquirySection({
         status: "success",
         message:
           data.message ||
-          "Thank you. Your packaging enquiry has been received by Green Minds India.",
+          "Thank you. Your packaging enquiry has been received by Shrivana Eco Packaging.",
       });
       setName("");
       setOrganisation("");

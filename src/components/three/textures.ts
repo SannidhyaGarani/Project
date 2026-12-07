@@ -414,7 +414,7 @@ export function createWarliBottleTexture(): THREE.CanvasTexture {
   ctx.fillStyle = "#C5A55A";
   ctx.font = "600 28px Georgia, serif";
   ctx.textAlign = "center";
-  ctx.fillText("GREEN MINDS INDIA  •  1 LITRE", 512, 232);
+  ctx.fillText("SHRIVANA  •  1 LITRE", 512, 232);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -484,7 +484,7 @@ export function createGeometricBottleTexture(): THREE.CanvasTexture {
   ctx.fillStyle = "#132A1E";
   ctx.font = "600 29px Georgia, serif";
   ctx.textAlign = "center";
-  ctx.fillText("GREEN MINDS INDIA  •  1 LITRE", 512, 232);
+  ctx.fillText("SHRIVANA  •  1 LITRE", 512, 232);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;

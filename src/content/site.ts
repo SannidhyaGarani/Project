@@ -92,7 +92,7 @@ export const BUILD_MODE: BuildMode =
 
 export const siteContent = {
   brand: {
-    name: "Green Minds India",
+    name: "Shrivana Eco Packaging",
     tagline: "Innovating for a sustainable future",
     subTagline: "Healthier People • Cleaner Planet",
     campaignLines: [
@@ -106,12 +106,11 @@ export const siteContent = {
       "A cleaner greener tomorrow",
     ] as const,
     logo: {
-      /** Replace with the exact supplied logo file path (do not redraw) */
-      src: "/brand/supplied-logo-placeholder.svg",
-      alt: "Green Minds India",
-      isPlaceholder: true,
-      placeholderNote:
-        "Replace /public/brand/supplied-logo-placeholder.svg with the exact supplied Green Minds India logo file.",
+      /** Exact supplied logo file (not redrawn) */
+      src: "/brand/shrivana-logo.jpg",
+      alt: "Shrivana Eco Packaging",
+      isPlaceholder: false,
+      placeholderNote: "Supplied Shrivana Eco Packaging logo file.",
     },
     contact: {
       phones: [
@@ -128,9 +127,9 @@ export const siteContent = {
   },
 
   seo: {
-    title: "Green Minds India — Compostable, Plastic-Free Packaging",
+    title: "Shrivana Eco Packaging — Compostable, Plastic-Free Packaging",
     description:
-      "Green Minds India: Innovating for a sustainable future. Healthier People • Cleaner Planet. Redefining living without plastic across compostable bottles, bags, films, and food packaging.",
+      "Shrivana Eco Packaging: Innovating for a sustainable future. Healthier People • Cleaner Planet. Redefining living without plastic across compostable bottles, bags, films, and food packaging.",
     ogImage: "/images/og-image.svg",
   },
 
@@ -146,6 +145,8 @@ export const siteContent = {
   hero: {
     videoUrl:
       "https://res.cloudinary.com/dzrp8eb8d/video/upload/v1796656874/601103396_1796656603085033_wky1h4.mp4",
+    loadingImage:
+      "https://cdn.pixabay.com/photo/2017/01/06/22/53/leaf-1959164_960_720.jpg",
     fallbackImage: "/images/hero-fallback.svg",
     headline: "Redefining living without plastic.",
     subheadline:
@@ -581,7 +582,7 @@ export const siteContent = {
     title: "Documentation & Verification",
     emptyStateTitle: "Verification dossier awaiting supplied documents",
     emptyStateBody:
-      "Green Minds India publishes certificates, laboratory test reports, and standard compliance sheets exclusively when verified source files are supplied. Placeholder slots below mark where each basis record attaches.",
+      "Shrivana Eco Packaging publishes certificates, laboratory test reports, and standard compliance sheets exclusively when verified source files are supplied. Placeholder slots below mark where each basis record attaches.",
   },
 
   gallery: {

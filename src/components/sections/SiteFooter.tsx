@@ -48,13 +48,13 @@ export function SiteFooter({ onSelectProduct }: SiteFooterProps) {
         <div className="grid grid-cols-1 gap-10 border-b border-[#c5a55a]/30 py-14 sm:grid-cols-2 lg:grid-cols-12">
           {/* Col 1: Brand & Values */}
           <div className="lg:col-span-4">
-            <div className="inline-block rounded-2xl border border-[#c5a55a]/45 bg-[#faf8f2] px-4 py-2.5 shadow-sm">
+            <div className="inline-block rounded-2xl border border-[#c5a55a]/45 bg-[#faf8f2] p-3 shadow-sm">
               <img
                 src={siteContent.brand.logo.src}
                 alt={siteContent.brand.logo.alt}
-                width={200}
-                height={38}
-                className="h-9 w-auto object-contain"
+                width={84}
+                height={84}
+                className="h-16 w-auto object-contain mix-blend-multiply"
               />
             </div>
 
@@ -200,7 +200,7 @@ export function SiteFooter({ onSelectProduct }: SiteFooterProps) {
             {legalOpen === "privacy" ? (
               <p>
                 <strong className="text-[#faf8f2]">Privacy Notice:</strong>{" "}
-                Details submitted through the Green Minds India packaging enquiry
+                Details submitted through the Shrivana Eco Packaging enquiry
                 form are used solely to respond to commercial, sample, and
                 partnership requests.
               </p>
@@ -208,7 +208,7 @@ export function SiteFooter({ onSelectProduct }: SiteFooterProps) {
               <p>
                 <strong className="text-[#faf8f2]">Terms of Enquiry:</strong>{" "}
                 Product availability, lead times, and material documentation are
-                confirmed directly by Green Minds India upon enquiry review.
+                confirmed directly by Shrivana Eco Packaging upon enquiry review.
               </p>
             )}
           </div>

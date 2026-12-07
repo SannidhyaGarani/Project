@@ -159,7 +159,7 @@ export function ProductShelf3D({
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
       onPointerLeave={onPointerUp}
-      aria-label="Interactive horizontal 3D shelf of 12 Green Minds India products"
+      aria-label="Interactive horizontal 3D shelf of 12 Shrivana Eco Packaging products"
     >
       <Canvas
         shadows

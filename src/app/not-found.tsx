@@ -11,7 +11,7 @@ export default function NotFound() {
         </h1>
         <p className="mt-4 text-sm leading-relaxed text-[#3b5044] sm:text-base">
           The page you requested has moved or returned to the earth. Continue
-          exploring Green Minds India’s compostable, plastic-free packaging range.
+          exploring Shrivana Eco Packaging’s compostable, plastic-free packaging range.
         </p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <Link

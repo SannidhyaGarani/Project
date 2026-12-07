@@ -81,9 +81,9 @@ export function SiteHeader({
             <img
               src={siteContent.brand.logo.src}
               alt={siteContent.brand.logo.alt}
-              width={220}
-              height={40}
-              className="h-9 w-auto object-contain sm:h-10"
+              width={56}
+              height={56}
+              className="h-11 w-auto object-contain mix-blend-multiply sm:h-12"
             />
           </a>
 

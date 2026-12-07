@@ -148,7 +148,7 @@ export async function POST(request: NextRequest) {
   }
 
   const outboundPayload = {
-    source: "green-minds-india-homepage",
+    source: "shrivana-eco-packaging-homepage",
     submittedAt: new Date().toISOString(),
     name: body.name!.trim(),
     organisation: body.organisation!.trim(),
@@ -189,7 +189,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         ok: true,
-        message: "Thank you. Your packaging enquiry has been delivered to Green Minds India.",
+        message: "Thank you. Your packaging enquiry has been delivered to Shrivana Eco Packaging.",
       },
       { status: 200 }
     );
