@@ -61,10 +61,7 @@ export function HeroSequence({
       return;
     }
 
-    const mm = gsap.matchMedia();
-
-    // Pin full-screenClosed Loop only on desktop (lg+) so mobile never pins over the sticky header
-    mm.add("(min-width: 1024px)", () => {
+    const ctx = gsap.context(() => {
       const st = ScrollTrigger.create({
         trigger: sectionRef.current,
         pin: pinRef.current,
@@ -82,11 +79,11 @@ export function HeroSequence({
         },
       });
       triggerRef.current = st;
-    });
+    }, sectionRef);
 
     return () => {
       triggerRef.current = null;
-      mm.revert();
+      ctx.revert();
     };
   }, [hasWebGL, reducedMotion, stages.length]);
 
@@ -123,26 +120,26 @@ export function HeroSequence({
 
       <div
         ref={pinRef}
-        className="relative mx-auto flex max-w-7xl flex-col justify-between px-4 pb-5 pt-2 sm:px-6 sm:pb-8 sm:pt-4 lg:min-h-[92vh] lg:px-8 lg:py-10"
+        className="relative mx-auto flex max-w-7xl flex-col justify-between px-4 pb-6 pt-3 sm:px-6 sm:pb-8 sm:pt-5 lg:min-h-[92vh] lg:px-8 lg:py-10"
       >
-        {/* Top Editorial Masthead Strip (Desktop only — mobile header stays clean above) */}
-        <div className="relative z-20 order-1 hidden items-center justify-between gap-3 border-b border-[#c5a55a]/30 pb-2.5 lg:flex">
+        {/* Top Editorial Masthead Strip */}
+        <div className="relative z-20 order-1 flex items-center justify-between gap-3 border-b border-[#c5a55a]/30 pb-2.5">
           <div className="flex items-center gap-2.5">
             <span className="label-small-caps text-[#2d6a4f]">
               {siteContent.brand.name}
             </span>
-            <span aria-hidden="true" className="h-3 w-px bg-[#c5a55a]" />
-            <span className="text-xs font-medium text-[#3b5044]">
+            <span aria-hidden="true" className="hidden h-3 w-px bg-[#c5a55a] sm:inline-block" />
+            <span className="hidden text-xs font-medium text-[#3b5044] sm:inline">
               {siteContent.brand.tagline}
             </span>
           </div>
-          <span className="text-[11px] font-semibold tracking-[0.14em] text-[#566b5f] uppercase">
+          <span className="text-[10px] font-semibold tracking-[0.14em] text-[#566b5f] uppercase sm:text-[11px]">
             {siteContent.brand.subTagline}
           </span>
         </div>
 
         {/* Seamless Edge-to-Edge Progressive 3D Canvas */}
-        <div className="relative z-0 order-2 -mx-4 h-[34vh] min-h-[235px] max-h-[295px] overflow-hidden sm:-mx-6 sm:h-[38vh] sm:max-h-[340px] lg:pointer-events-none lg:order-none lg:absolute lg:inset-0 lg:mx-0 lg:h-full lg:max-h-none">
+        <div className="relative z-0 order-2 -mx-4 h-[42vh] min-h-[295px] overflow-hidden sm:-mx-6 sm:h-[46vh] sm:min-h-[350px] lg:pointer-events-none lg:order-none lg:absolute lg:inset-0 lg:mx-0 lg:h-full">
           {hasWebGL ? (
             <HeroClosedLoopCanvas
               progressRef={progressRef}
@@ -175,16 +172,16 @@ export function HeroSequence({
         />
 
         {/* Editorial Copy + Open 3D Stage + Compact Far-Right 01–07 Rail */}
-        <div className="relative z-10 order-3 grid grid-cols-1 items-center gap-5 pt-2 lg:my-auto lg:grid-cols-12 lg:gap-8 lg:py-8">
+        <div className="relative z-10 order-3 -mt-6 grid grid-cols-1 items-center gap-6 lg:my-auto lg:mt-0 lg:grid-cols-12 lg:gap-8 lg:py-8">
           <div className="max-w-xl lg:col-span-5">
             {/* Stage Pill + Mobile Prev/Next Micro-Controls */}
-            <div className="mb-2.5 flex items-center justify-between gap-3 sm:mb-3">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#c5a55a]/55 bg-[#faf8f2]/92 px-3 py-1 shadow-2xs backdrop-blur-sm">
-                <span className="text-[11px] font-semibold tracking-widest text-[#2d6a4f] sm:text-xs">
+            <div className="mb-3 flex items-center justify-between gap-3">
+              <div className="inline-flex items-center gap-2.5 rounded-full border border-[#c5a55a]/55 bg-[#faf8f2]/92 px-3.5 py-1 shadow-2xs backdrop-blur-sm">
+                <span className="text-xs font-semibold tracking-widest text-[#2d6a4f]">
                   {activeStage.step} / 07
                 </span>
                 <span className="h-3 w-px bg-[#c5a55a]/60" aria-hidden="true" />
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#132a1e] sm:text-xs">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#132a1e]">
                   {activeStage.label}
                 </span>
               </div>
@@ -211,11 +208,11 @@ export function HeroSequence({
               </div>
             </div>
 
-            <h1 className="font-editorial text-[2.05rem] font-medium leading-[1.06] text-[#132a1e] sm:text-5xl lg:text-[4.15rem]">
+            <h1 className="font-editorial text-[2.35rem] font-medium leading-[1.03] text-[#132a1e] sm:text-5xl lg:text-[4.15rem]">
               {activeStage.headline}
             </h1>
 
-            <p className="mt-2.5 max-w-lg text-[14px] leading-relaxed text-[#3b5044] sm:mt-4 sm:text-lg">
+            <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-[#3b5044] sm:mt-4 sm:text-lg">
               {activeStage.body}
             </p>
 
@@ -373,7 +370,7 @@ export function HeroSequence({
             </nav>
           </div>
 
-          <div className="hidden flex-wrap items-center justify-between gap-2 border-t border-[#c5a55a]/30 pt-3 text-xs text-[#566b5f] lg:flex">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#c5a55a]/30 pt-3 text-[11px] text-[#566b5f] sm:text-xs">
             <span>
               {hasWebGL && !reducedMotion
                 ? "Scroll to unfold the Closed Loop (reverses cleanly)"
