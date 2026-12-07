@@ -71,7 +71,7 @@ export function SiteHeader({
 
       {/* Main Editorial Navigation Bar */}
       <div className="border-b border-[#c5a55a]/35">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8 lg:py-3.5">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 sm:px-6 lg:px-8">
           {/* Supplied Logo Slot (never redrawn) */}
           <a
             href="#top"
@@ -103,7 +103,7 @@ export function SiteHeader({
             ))}
           </nav>
 
-          {/* Actions */}
+          {/* Actions (Desktop/Tablet text controls; Mobile shows clean menu trigger only) */}
           <div className="flex items-center gap-2 sm:gap-3">
             <button
               type="button"
@@ -114,7 +114,7 @@ export function SiteHeader({
                   ? "Disable reduced motion"
                   : "Enable reduced motion"
               }
-              className="hidden items-center gap-1.5 rounded-full border border-[#c5a55a]/50 bg-[#f4f0e6] px-3 py-1.5 text-[11px] font-semibold tracking-wide text-[#132a1e] transition hover:border-[#2d6a4f] sm:inline-flex"
+              className="hidden items-center gap-1.5 rounded-full border border-[#c5a55a]/50 bg-[#f4f0e6] px-3 py-1.5 text-[11px] font-semibold tracking-wide text-[#132a1e] transition hover:border-[#2d6a4f] lg:inline-flex"
             >
               <Eye className="h-3.5 w-3.5 text-[#2d6a4f]" aria-hidden="true" />
               <span>
@@ -124,18 +124,18 @@ export function SiteHeader({
 
             <a
               href="#enquiry"
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#132a1e] bg-[#132a1e] px-4 py-2 text-[11px] font-semibold tracking-[0.12em] text-[#faf8f2] uppercase shadow-2xs transition hover:border-[#c5a55a] hover:bg-[#1c3f2e] sm:px-5"
+              className="hidden min-h-[40px] items-center gap-1.5 rounded-full border border-[#132a1e] bg-[#132a1e] px-5 py-2 text-[11px] font-semibold tracking-[0.12em] text-[#faf8f2] uppercase shadow-2xs transition hover:border-[#c5a55a] hover:bg-[#1c3f2e] lg:inline-flex"
             >
               <span>Get a Quote</span>
               <ArrowUpRight
-                className="hidden h-3.5 w-3.5 text-[#c5a55a] sm:inline-block"
+                className="h-3.5 w-3.5 text-[#c5a55a]"
                 aria-hidden="true"
               />
             </a>
 
             <button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#c5a55a]/55 bg-[#faf8f2] text-[#132a1e] transition hover:bg-[#e8eee3] lg:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#c5a55a]/55 bg-[#faf8f2] text-[#132a1e] shadow-2xs transition hover:bg-[#e8eee3] lg:hidden"
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={
@@ -194,6 +194,15 @@ export function SiteHeader({
           </nav>
 
           <div className="mt-5 grid grid-cols-2 gap-2.5 border-t border-[#c5a55a]/30 pt-4">
+            <a
+              href="#enquiry"
+              onClick={() => setMobileOpen(false)}
+              className="col-span-2 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#132a1e] px-5 py-2.5 text-xs font-semibold tracking-[0.12em] text-[#faf8f2] uppercase"
+            >
+              <span>Get a Quote</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#c5a55a]" aria-hidden="true" />
+            </a>
+
             <a
               href={siteContent.brand.contact.phones[0].href}
               className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full border border-[#132a1e]/15 bg-[#f4f0e6] px-3 py-2 text-xs font-semibold text-[#132a1e]"

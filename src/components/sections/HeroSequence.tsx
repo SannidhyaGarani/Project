@@ -261,23 +261,23 @@ export function HeroSequence({
               </div>
             )}
 
-            {/* Stage CTA Row */}
-            <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-7">
+            {/* Stage CTA Row — single-line, balanced mobile buttons */}
+            <div className="mt-5 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
               <a
                 href="#enquiry"
-                className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full bg-[#132a1e] px-5 py-3 text-xs font-semibold tracking-wider text-[#faf8f2] uppercase shadow-xs transition hover:bg-[#2d6a4f] sm:flex-initial sm:px-6 sm:text-sm sm:normal-case sm:tracking-normal"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#132a1e] bg-[#132a1e] px-6 py-3 text-[12px] font-semibold tracking-[0.08em] text-[#faf8f2] uppercase shadow-[0_8px_22px_rgba(19,42,30,0.14)] transition hover:border-[#c5a55a] hover:bg-[#1c3f2e] sm:w-auto sm:text-sm sm:normal-case sm:tracking-normal"
               >
                 <span>
                   {activeStage.key === "return"
                     ? activeStage.ctaLabel
                     : "Start a packaging conversation"}
                 </span>
-                <ArrowDownRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <ArrowDownRight className="h-4 w-4 shrink-0 text-[#c5a55a]" aria-hidden="true" />
               </a>
 
               <a
                 href="#products"
-                className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-[#c5a55a]/55 bg-[#faf8f2]/90 px-4 py-2.5 text-xs font-semibold text-[#132a1e] transition hover:border-[#2d6a4f] hover:bg-[#e8eee3] lg:border-transparent lg:bg-transparent lg:text-sm lg:text-[#2d6a4f] lg:hover:underline"
+                className="inline-flex min-h-[46px] w-full items-center justify-center whitespace-nowrap rounded-full border border-[#c5a55a]/65 bg-[#faf8f2]/95 px-5 py-2.5 text-xs font-semibold tracking-wide text-[#132a1e] transition hover:border-[#2d6a4f] hover:bg-[#e8eee3] sm:w-auto lg:border-transparent lg:bg-transparent lg:px-3 lg:text-sm lg:text-[#2d6a4f] lg:hover:underline"
               >
                 Explore 12 products
               </a>
