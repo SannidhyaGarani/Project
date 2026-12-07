@@ -144,7 +144,12 @@ export const siteContent = {
   ],
 
   hero: {
+    videoUrl:
+      "https://res.cloudinary.com/dzrp8eb8d/video/upload/v1796656874/601103396_1796656603085033_wky1h4.mp4",
     fallbackImage: "/images/hero-fallback.svg",
+    headline: "Redefining living without plastic.",
+    subheadline:
+      "Innovating for a sustainable future — Healthier People • Cleaner Planet. A step towards net zero carbon across everyday packaging.",
     stages: [
       {
         step: "01",

@@ -90,13 +90,8 @@ export function HomePageClient() {
       />
 
       <main id="main-content">
-        {/* 2. Hero Scroll Sequence (The Closed Loop, 7 states) */}
-        <HeroSequence
-          hasWebGL={hasWebGL}
-          reducedMotion={reducedMotion}
-          onHighlightDocument={setHighlightedDocId}
-          onSelectProduct={setSelectedProductId}
-        />
+        {/* 2. Hero Video Showcase */}
+        <HeroSequence reducedMotion={reducedMotion} />
 
         {/* 3. Manifesto */}
         <ManifestoSection reducedMotion={reducedMotion} />
