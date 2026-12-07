@@ -57,18 +57,16 @@ export function HeroSequence({
   }, []);
 
   useEffect(() => {
-    if (reducedMotion || !hasWebGL || !sectionRef.current || !pinRef.current) {
+    if (reducedMotion || !hasWebGL || !sectionRef.current) {
       return;
     }
 
     const ctx = gsap.context(() => {
       const st = ScrollTrigger.create({
         trigger: sectionRef.current,
-        pin: pinRef.current,
         start: "top top",
-        end: "+=3400",
+        end: "bottom bottom",
         scrub: 0.35,
-        anticipatePin: 1,
         onUpdate: (self) => {
           progressRef.current = self.progress;
           const idx = Math.min(
@@ -106,22 +104,23 @@ export function HeroSequence({
       id="top"
       ref={sectionRef}
       aria-label="The Closed Loop — 7-stage packaging journey"
-      className="relative overflow-x-clip border-b border-[#c5a55a]/35 fibre-surface"
+      className={`relative overflow-x-clip border-b border-[#c5a55a]/35 fibre-surface ${
+        !reducedMotion && hasWebGL ? "lg:min-h-[380vh]" : ""
+      }`}
     >
-      {/* Ambient morning sunlight & botanical blooms */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-24 h-[400px] w-[400px] rounded-full bg-[#b7d69c]/24 blur-3xl lg:h-[640px] lg:w-[640px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-24 bottom-0 h-[300px] w-[300px] rounded-full bg-[#c5a55a]/12 blur-3xl"
-      />
-
       <div
         ref={pinRef}
-        className="relative mx-auto flex max-w-7xl flex-col justify-between px-4 pb-6 pt-0 sm:px-6 sm:pb-8 lg:min-h-[92vh] lg:px-8 lg:py-10"
+        className="relative mx-auto flex max-w-7xl flex-col justify-between px-4 pb-6 pt-0 sm:px-6 sm:pb-8 lg:sticky lg:top-0 lg:min-h-[92vh] lg:px-8 lg:py-10"
       >
+        {/* Ambient morning sunlight & botanical blooms */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -top-24 h-[400px] w-[400px] rounded-full bg-[#b7d69c]/24 blur-3xl lg:h-[640px] lg:w-[640px]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-24 bottom-0 h-[300px] w-[300px] rounded-full bg-[#c5a55a]/12 blur-3xl"
+        />
         {/* Seamless Edge-to-Edge Progressive 3D Canvas */}
         <div className="relative z-0 order-1 -mx-4 h-[42vh] min-h-[295px] overflow-hidden sm:-mx-6 sm:h-[46vh] sm:min-h-[350px] lg:pointer-events-none lg:order-none lg:absolute lg:inset-0 lg:mx-0 lg:h-full">
           {hasWebGL ? (
