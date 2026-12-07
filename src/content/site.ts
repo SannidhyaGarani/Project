@@ -146,7 +146,7 @@ export const siteContent = {
     videoUrl:
       "https://res.cloudinary.com/dzrp8eb8d/video/upload/v1796656874/601103396_1796656603085033_wky1h4.mp4",
     loadingImage:
-      "https://cdn.pixabay.com/photo/2017/01/06/22/53/leaf-1959164_960_720.jpg",
+      "https://images.unsplash.com/photo-1683095095747-2a3a10d836fb?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     fallbackImage: "/images/hero-fallback.svg",
     headline: "Redefining living without plastic.",
     subheadline:
