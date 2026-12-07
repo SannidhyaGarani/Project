@@ -120,26 +120,10 @@ export function HeroSequence({
 
       <div
         ref={pinRef}
-        className="relative mx-auto flex max-w-7xl flex-col justify-between px-4 pb-6 pt-3 sm:px-6 sm:pb-8 sm:pt-5 lg:min-h-[92vh] lg:px-8 lg:py-10"
+        className="relative mx-auto flex max-w-7xl flex-col justify-between px-4 pb-6 pt-0 sm:px-6 sm:pb-8 lg:min-h-[92vh] lg:px-8 lg:py-10"
       >
-        {/* Top Editorial Masthead Strip */}
-        <div className="relative z-20 order-1 flex items-center justify-between gap-3 border-b border-[#c5a55a]/30 pb-2.5">
-          <div className="flex items-center gap-2.5">
-            <span className="label-small-caps text-[#2d6a4f]">
-              {siteContent.brand.name}
-            </span>
-            <span aria-hidden="true" className="hidden h-3 w-px bg-[#c5a55a] sm:inline-block" />
-            <span className="hidden text-xs font-medium text-[#3b5044] sm:inline">
-              {siteContent.brand.tagline}
-            </span>
-          </div>
-          <span className="text-[10px] font-semibold tracking-[0.14em] text-[#566b5f] uppercase sm:text-[11px]">
-            {siteContent.brand.subTagline}
-          </span>
-        </div>
-
         {/* Seamless Edge-to-Edge Progressive 3D Canvas */}
-        <div className="relative z-0 order-2 -mx-4 h-[42vh] min-h-[295px] overflow-hidden sm:-mx-6 sm:h-[46vh] sm:min-h-[350px] lg:pointer-events-none lg:order-none lg:absolute lg:inset-0 lg:mx-0 lg:h-full">
+        <div className="relative z-0 order-1 -mx-4 h-[42vh] min-h-[295px] overflow-hidden sm:-mx-6 sm:h-[46vh] sm:min-h-[350px] lg:pointer-events-none lg:order-none lg:absolute lg:inset-0 lg:mx-0 lg:h-full">
           {hasWebGL ? (
             <HeroClosedLoopCanvas
               progressRef={progressRef}
@@ -261,11 +245,11 @@ export function HeroSequence({
               </div>
             )}
 
-            {/* Stage CTA Row — single-line, balanced mobile buttons */}
-            <div className="mt-5 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+            {/* Desktop Stage CTA Row (mobile buttons appear below stage pills) */}
+            <div className="mt-7 hidden flex-wrap items-center gap-3 lg:flex">
               <a
                 href="#enquiry"
-                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#132a1e] bg-[#132a1e] px-6 py-3 text-[12px] font-semibold tracking-[0.08em] text-[#faf8f2] uppercase shadow-[0_8px_22px_rgba(19,42,30,0.14)] transition hover:border-[#c5a55a] hover:bg-[#1c3f2e] sm:w-auto sm:text-sm sm:normal-case sm:tracking-normal"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#132a1e] bg-[#132a1e] px-6 py-3 text-sm font-semibold text-[#faf8f2] shadow-[0_8px_22px_rgba(19,42,30,0.14)] transition hover:border-[#c5a55a] hover:bg-[#1c3f2e]"
               >
                 <span>
                   {activeStage.key === "return"
@@ -277,7 +261,7 @@ export function HeroSequence({
 
               <a
                 href="#products"
-                className="inline-flex min-h-[46px] w-full items-center justify-center whitespace-nowrap rounded-full border border-[#c5a55a]/65 bg-[#faf8f2]/95 px-5 py-2.5 text-xs font-semibold tracking-wide text-[#132a1e] transition hover:border-[#2d6a4f] hover:bg-[#e8eee3] sm:w-auto lg:border-transparent lg:bg-transparent lg:px-3 lg:text-sm lg:text-[#2d6a4f] lg:hover:underline"
+                className="inline-flex min-h-[46px] items-center justify-center whitespace-nowrap px-3 py-2.5 text-sm font-semibold text-[#2d6a4f] underline-offset-4 hover:underline"
               >
                 Explore 12 products
               </a>
@@ -368,6 +352,28 @@ export function HeroSequence({
                 );
               })}
             </nav>
+
+            {/* Mobile & Tablet CTA Buttons positioned cleanly below stage pills */}
+            <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:items-center">
+              <a
+                href="#enquiry"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#132a1e] bg-[#132a1e] px-6 py-3 text-[12px] font-semibold tracking-[0.08em] text-[#faf8f2] uppercase shadow-[0_8px_22px_rgba(19,42,30,0.14)] transition hover:border-[#c5a55a] hover:bg-[#1c3f2e] sm:w-auto"
+              >
+                <span>
+                  {activeStage.key === "return"
+                    ? activeStage.ctaLabel
+                    : "Start a packaging conversation"}
+                </span>
+                <ArrowDownRight className="h-4 w-4 shrink-0 text-[#c5a55a]" aria-hidden="true" />
+              </a>
+
+              <a
+                href="#products"
+                className="inline-flex min-h-[46px] w-full items-center justify-center whitespace-nowrap rounded-full border border-[#c5a55a]/65 bg-[#faf8f2]/95 px-5 py-2.5 text-xs font-semibold tracking-wide text-[#132a1e] transition hover:border-[#2d6a4f] hover:bg-[#e8eee3] sm:w-auto"
+              >
+                Explore 12 products
+              </a>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#c5a55a]/30 pt-3 text-[11px] text-[#566b5f] sm:text-xs">
