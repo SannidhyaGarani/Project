@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+:root {
+  --bg-cream: #faf8f2;
+  --bg-warm: #f3efe4;
+  --bg-sage: #e8eee3;
+  --forest-deep: #132a1e;
+  --forest-mid: #1c3f2e;
+  --leaf-green: #2d6a4f;
+  --leaf-soft: #4e8762;
+  --lime-soft: #b7d69c;
+  --lime-pale: #ddebd0;
+  --gold-hairline: #c5a55a;
+  --gold-soft: rgba(197, 165, 90, 0.42);
+  --warli-black: #111210;
+  --text-primary: #132a1e;
+  --text-secondary: #3b5044;
+  --text-muted: #566b5f;
+  --border-subtle: rgba(19, 42, 30, 0.12);
+}
+
+@theme inline {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-cream);
+  color: var(--text-primary);
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-cream);
+  color: var(--text-primary);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.font-editorial {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  letter-spacing: -0.015em;
+}
+
+.label-small-caps {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-variant-caps: small-caps;
+}
+
+.hairline-gold {
+  border-color: var(--gold-soft);
+}
+
+/* Tactile plant-fibre subtle paper noise overlay */
+.fibre-surface {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(183, 214, 156, 0.18), transparent 45%),
+    radial-gradient(circle at 82% 14%, rgba(197, 165, 90, 0.08), transparent 40%),
+    linear-gradient(180deg, #faf8f2 0%, #f4f0e6 100%);
+}
+
+/* Accessible visible focus rings */
+:focus-visible {
+  outline: 2px solid var(--leaf-green);
+  outline-offset: 3px;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--forest-deep);
+  color: #faf8f2;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  border-radius: 0.375rem;
+}
+
+/* Horizontal shelf scrollbar styling */
+.shelf-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+.shelf-scroll::-webkit-scrollbar-track {
+  background: rgba(19, 42, 30, 0.06);
+  border-radius: 999px;
+}
+.shelf-scroll::-webkit-scrollbar-thumb {
+  background: rgba(45, 106, 79, 0.45);
+  border-radius: 999px;
+}
+
+/* Reduced motion overrides */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html.reduced-motion *,
+html.reduced-motion *::before,
+html.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}

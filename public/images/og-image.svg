@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Green Minds India — Innovating for a sustainable future">
+  <rect width="1200" height="630" fill="#F6F3EB"/>
+  <rect x="36" y="36" width="1128" height="558" fill="none" stroke="#C5A55A" stroke-width="1.5" opacity="0.7"/>
+  <circle cx="930" cy="315" r="210" fill="#E3ECDF"/>
+  <path d="M840 440 C795 340, 825 210, 1020 155 C1065 290, 1015 415, 840 440 Z" fill="#1E4631"/>
+  <path d="M840 440 C905 345, 955 255, 1020 155" fill="none" stroke="#B7D69C" stroke-width="2.5"/>
+  <text x="92" y="185" font-family="system-ui, sans-serif" font-size="18" letter-spacing="0.22em" fill="#2D6A4F">GREEN MINDS INDIA</text>
+  <text x="92" y="280" font-family="Georgia, serif" font-size="60" fill="#132A1E">Redefining Living</text>
+  <text x="92" y="352" font-family="Georgia, serif" font-size="60" fill="#132A1E">Without Plastic</text>
+  <text x="92" y="420" font-family="system-ui, sans-serif" font-size="24" fill="#3C5245">Innovating for a sustainable future</text>
+  <text x="92" y="468" font-family="system-ui, sans-serif" font-size="18" fill="#6B7C71">Healthier People • Cleaner Planet</text>
+</svg>
