@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { ContactShadows, Html } from "@react-three/drei";
+import { ContactShadows } from "@react-three/drei";
 import { ProductItem } from "@/content/site";
 import { GlbSlot } from "./GlbSlot";
 import { StudioEnvironment } from "./StudioEnvironment";
@@ -85,20 +85,6 @@ function ShelfItemMesh({
           roughness={0.3}
         />
       </mesh>
-
-      <Html position={[0, -0.98, 0]} center>
-        <button
-          type="button"
-          onClick={() => onSelect(index)}
-          className={`whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[9.5px] font-semibold tracking-[0.14em] uppercase backdrop-blur-sm transition ${
-            isActive
-              ? "border-[#132a1e] bg-[#132a1e]/95 text-[#faf8f2] shadow-xs"
-              : "border-[#c5a55a]/50 bg-[#faf8f2]/88 text-[#3b5044] hover:border-[#2d6a4f] hover:text-[#132a1e]"
-          }`}
-        >
-          {String(index + 1).padStart(2, "0")} · {product.name}
-        </button>
-      </Html>
     </group>
   );
 }
@@ -168,7 +154,7 @@ export function ProductShelf3D({
 
   return (
     <div
-      className="relative h-[300px] w-full cursor-grab overflow-hidden rounded-3xl border border-[#c5a55a]/45 bg-gradient-to-b from-[#faf8f2] via-[#f2ede0] to-[#e7e1d1] shadow-xs active:cursor-grabbing sm:h-[360px] lg:h-[490px]"
+      className="relative h-[300px] w-full cursor-grab overflow-hidden border border-[#132a1e]/15 bg-gradient-to-b from-[#faf8f2] via-[#f2ede0] to-[#e7e1d1] active:cursor-grabbing sm:h-[360px] lg:h-[490px]"
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}

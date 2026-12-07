@@ -147,7 +147,7 @@ export function EnquirySection({
               {siteContent.enquiry.subtitle}
             </p>
 
-            <div className="mt-8 space-y-4 rounded-2xl border border-[#c5a55a]/45 bg-[#faf8f2] p-6">
+            <div className="mt-8 space-y-4 border-t border-[#132a1e]/15 pt-6">
               <div>
                 <p className="label-small-caps text-[#566b5f]">Phone</p>
                 <div className="mt-2 space-y-2">
@@ -193,7 +193,7 @@ export function EnquirySection({
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="rounded-3xl border border-[#c5a55a]/45 bg-[#faf8f2] p-6 shadow-xs sm:p-8"
+              className="border border-[#132a1e]/15 bg-[#faf8f2] p-6 sm:p-8"
             >
               {/* Honeypot field for spam protection */}
               <div className="hidden" aria-hidden="true">

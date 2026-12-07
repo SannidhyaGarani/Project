@@ -20,7 +20,7 @@ export function MaterialStorySection({ reducedMotion }: MaterialStorySectionProp
   const stages = siteContent.materialStory.stages;
 
   useEffect(() => {
-    if (reducedMotion || !sectionRef.current || !pinRef.current) {
+    if (reducedMotion || !sectionRef.current) {
       setLoopProgress(1);
       return;
     }
@@ -29,9 +29,8 @@ export function MaterialStorySection({ reducedMotion }: MaterialStorySectionProp
     mm.add("(min-width: 1024px)", () => {
       ScrollTrigger.create({
         trigger: sectionRef.current,
-        pin: pinRef.current,
         start: "top top",
-        end: "+=1400",
+        end: "bottom bottom",
         scrub: 0.6,
         onUpdate: (self) => {
           setLoopProgress(self.progress);
@@ -54,11 +53,13 @@ export function MaterialStorySection({ reducedMotion }: MaterialStorySectionProp
     <section
       id="materials"
       ref={sectionRef}
-      className="border-b border-[#c5a55a]/30 bg-[#e8eee3] py-20 sm:py-24"
+      className={`border-b border-[#c5a55a]/30 bg-[#e8eee3] py-20 sm:py-24 ${
+        !reducedMotion ? "lg:min-h-[190vh]" : ""
+      }`}
     >
       <div
         ref={pinRef}
-        className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
+        className="mx-auto max-w-7xl px-4 sm:px-6 lg:sticky lg:top-24 lg:px-8"
       >
         <div className="mb-12 max-w-2xl">
           <p className="label-small-caps text-[#2d6a4f]">
@@ -152,8 +153,8 @@ export function MaterialStorySection({ reducedMotion }: MaterialStorySectionProp
             </div>
           </div>
 
-          {/* Stage Details */}
-          <div className="space-y-4 lg:col-span-7">
+          {/* Stage Details — Clean Architectural Ledger */}
+          <div className="divide-y divide-[#132a1e]/15 border-y border-[#132a1e]/15 lg:col-span-7">
             {stages.map((stage, idx) => {
               const isCurrent = idx === activeStage;
               return (
@@ -161,15 +162,19 @@ export function MaterialStorySection({ reducedMotion }: MaterialStorySectionProp
                   key={stage.id}
                   type="button"
                   onClick={() => setActiveStage(idx)}
-                  className={`w-full rounded-2xl border p-6 text-left transition ${
+                  className={`w-full px-4 py-5 text-left transition sm:px-6 ${
                     isCurrent
-                      ? "border-[#132a1e] bg-[#faf8f2] shadow-sm"
-                      : "border-[#c5a55a]/35 bg-[#faf8f2]/70 hover:border-[#2d6a4f]"
+                      ? "bg-[#faf8f2]"
+                      : "bg-transparent hover:bg-[#faf8f2]/60"
                   }`}
                 >
-                  <div className="flex items-baseline justify-between gap-4">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <div className="flex items-baseline gap-3">
-                      <span className="text-xs font-semibold tracking-widest text-[#2d6a4f]">
+                      <span
+                        className={`text-xs font-semibold tracking-widest ${
+                          isCurrent ? "text-[#2d6a4f]" : "text-[#566b5f]"
+                        }`}
+                      >
                         {stage.step}
                       </span>
                       <h3 className="font-editorial text-2xl font-medium text-[#132a1e]">

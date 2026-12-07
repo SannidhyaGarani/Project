@@ -21,11 +21,11 @@ export function GallerySection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 border-l border-t border-[#132a1e]/15 md:grid-cols-2 lg:grid-cols-4">
           {siteContent.gallery.slots.map((slot) => (
             <figure
               key={slot.id}
-              className="flex flex-col overflow-hidden rounded-2xl border border-[#c5a55a]/40 bg-[#f4f0e6]"
+              className="flex flex-col border-b border-r border-[#132a1e]/15 bg-[#f4f0e6]"
             >
               <div className="relative flex aspect-[4/3] items-center justify-center bg-[#e8eee3] p-5">
                 {slot.mediaUrl ? (
@@ -35,24 +35,24 @@ export function GallerySection() {
                       poster={slot.posterUrl ?? undefined}
                       controls
                       preload="metadata"
-                      className="h-full w-full rounded-xl object-cover"
+                      className="h-full w-full object-cover"
                     />
                   ) : (
                     <img
                       src={slot.mediaUrl}
                       alt={slot.title}
                       loading="lazy"
-                      className="h-full w-full rounded-xl object-cover"
+                      className="h-full w-full object-cover"
                     />
                   )
                 ) : (
                   <div className="flex flex-col items-center text-center">
                     {slot.kind === "video" ? (
-                      <Film className="h-8 w-8 text-[#2d6a4f]" aria-hidden="true" />
+                      <Film className="h-7 w-7 text-[#2d6a4f]" aria-hidden="true" />
                     ) : (
-                      <Camera className="h-8 w-8 text-[#2d6a4f]" aria-hidden="true" />
+                      <Camera className="h-7 w-7 text-[#2d6a4f]" aria-hidden="true" />
                     )}
-                    <span className="mt-2 text-xs font-semibold uppercase tracking-wider text-[#132a1e]">
+                    <span className="mt-2 text-[11px] font-semibold uppercase tracking-widest text-[#132a1e]">
                       {slot.kind === "video" ? "Video Slot" : "Photo Slot"}
                     </span>
                     <span className="mt-1 max-w-[200px] text-[11px] leading-snug text-[#566b5f]">
@@ -61,13 +61,13 @@ export function GallerySection() {
                   </div>
                 )}
 
-                <span className="absolute left-3 top-3 rounded-full border border-[#c5a55a]/50 bg-[#faf8f2]/92 px-2.5 py-0.5 text-[10px] font-semibold text-[#132a1e]">
+                <span className="absolute left-3 top-3 bg-[#faf8f2]/92 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-[#132a1e]">
                   {slot.category}
                 </span>
               </div>
 
-              <figcaption className="p-4">
-                <p className="text-sm font-semibold text-[#132a1e]">{slot.title}</p>
+              <figcaption className="border-t border-[#132a1e]/10 bg-[#faf8f2] p-4">
+                <p className="text-sm font-medium text-[#132a1e]">{slot.title}</p>
               </figcaption>
             </figure>
           ))}

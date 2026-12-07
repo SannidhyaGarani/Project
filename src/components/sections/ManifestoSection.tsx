@@ -45,14 +45,14 @@ export function ManifestoSection({ reducedMotion }: ManifestoSectionProps) {
     <section
       id="manifesto"
       ref={sectionRef}
-      className="border-b border-[#c5a55a]/30 bg-[#faf8f2] py-20 sm:py-28 lg:py-36"
+      className="border-b border-[#132a1e]/12 bg-[#faf8f2] py-20 sm:py-28 lg:py-36"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <p className="label-small-caps mb-6 text-[#2d6a4f]">
           {siteContent.manifesto.eyebrow}
         </p>
 
-        <blockquote className="font-editorial text-3xl font-normal leading-[1.2] text-[#132a1e] sm:text-5xl lg:text-[3.4rem]">
+        <blockquote className="font-editorial text-3xl font-normal leading-[1.18] text-[#132a1e] sm:text-5xl lg:text-[3.5rem]">
           {words.map((word, index) => (
             <span
               key={`${word}-${index}`}
@@ -65,20 +65,13 @@ export function ManifestoSection({ reducedMotion }: ManifestoSectionProps) {
           ))}
         </blockquote>
 
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[#c5a55a]/35 pt-6">
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#132a1e]/12 pt-6">
           <p className="text-sm font-medium text-[#3b5044]">
             {siteContent.manifesto.subtext}
           </p>
-          <div className="flex flex-wrap gap-2">
-            {siteContent.brand.values.map((val) => (
-              <span
-                key={val}
-                className="rounded-full border border-[#132a1e]/15 bg-[#f3efe4] px-3 py-1 text-xs font-medium text-[#132a1e]"
-              >
-                {val}
-              </span>
-            ))}
-          </div>
+          <p className="text-xs font-medium tracking-wide text-[#566b5f]">
+            {siteContent.brand.values.join("  ·  ")}
+          </p>
         </div>
       </div>
     </section>

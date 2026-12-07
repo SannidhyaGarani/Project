@@ -49,11 +49,11 @@ export function HeroProductSection({
     <section
       id="hero-bottle"
       ref={sectionRef}
-      className="border-b border-[#c5a55a]/30 bg-[#faf8f2] py-20 sm:py-28"
+      className="border-b border-[#132a1e]/12 bg-[#faf8f2] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          {/* Left: Title, Edition Switcher, and Pinned Claim Callouts */}
+          {/* Left: Editorial Copy, Edition Switcher, and Ledger of Supplied Claims */}
           <div className="lg:col-span-5">
             <p className="label-small-caps text-[#2d6a4f]">
               {siteContent.heroBottle.eyebrow}
@@ -69,7 +69,7 @@ export function HeroProductSection({
             <div
               role="group"
               aria-label="Bottle artwork edition"
-              className="mt-6 flex flex-wrap gap-2"
+              className="mt-6 inline-flex border border-[#132a1e]/20 bg-[#f4f0e6] p-1"
             >
               {siteContent.heroBottle.editions.map((ed) => {
                 const active = ed.id === edition;
@@ -79,10 +79,10 @@ export function HeroProductSection({
                     type="button"
                     onClick={() => setEdition(ed.id)}
                     aria-pressed={active}
-                    className={`rounded-full border px-4 py-2 text-xs font-semibold transition ${
+                    className={`px-4 py-2 text-xs font-semibold transition ${
                       active
-                        ? "border-[#132a1e] bg-[#132a1e] text-[#faf8f2]"
-                        : "border-[#c5a55a]/50 bg-[#f4f0e6] text-[#132a1e] hover:border-[#2d6a4f]"
+                        ? "bg-[#132a1e] text-[#faf8f2]"
+                        : "text-[#132a1e] hover:bg-[#e8eee3]"
                     }`}
                   >
                     {ed.name}
@@ -92,56 +92,60 @@ export function HeroProductSection({
             </div>
 
             <p className="mt-3 text-xs font-medium text-[#566b5f]">
-              Active finish: <span className="text-[#132a1e]">{activeEditionMeta.finish}</span>{" "}
-              (slot: <code className="text-[11px]">{activeEditionMeta.glbSlot}</code>)
+              Active finish:{" "}
+              <span className="text-[#132a1e]">{activeEditionMeta.finish}</span>{" "}
+              (<code className="text-[11px]">{activeEditionMeta.glbSlot}</code>)
             </p>
 
-            {/* Supplied Claims Callouts */}
-            <div className="mt-7 space-y-2.5">
-              <p className="label-small-caps text-[#566b5f]">
+            {/* Supplied Claims Ledger */}
+            <div className="mt-8">
+              <p className="label-small-caps mb-3 text-[#566b5f]">
                 Supplied Material Claims
               </p>
               {visibleClaims.length === 0 ? (
-                <p className="rounded-xl border border-[#c5a55a]/35 bg-[#f4f0e6] p-4 text-sm text-[#3b5044]">
-                  Material claims are hidden from the public build until supporting basis documents are published.
+                <p className="border-y border-[#132a1e]/15 py-4 text-sm text-[#3b5044]">
+                  Material claims are hidden from the public build until
+                  supporting basis documents are published.
                 </p>
               ) : (
-                visibleClaims.map((claim, i) => (
-                  <div
-                    key={claim.id}
-                    className="flex items-start justify-between gap-3 rounded-xl border border-[#c5a55a]/40 bg-[#f4f0e6]/80 px-4 py-2.5"
-                  >
-                    <div className="flex items-baseline gap-2.5">
-                      <span className="text-[11px] font-semibold text-[#2d6a4f]">
-                        0{i + 1}
-                      </span>
-                      <span className="text-sm font-medium text-[#132a1e]">
-                        {claim.statement}
-                      </span>
-                    </div>
-                    <a
-                      href="#proof-and-standards"
-                      onClick={() => onHighlightDocument?.(claim.documentId)}
-                      className="shrink-0 text-xs font-semibold text-[#2d6a4f] underline decoration-[#c5a55a] underline-offset-4 hover:text-[#132a1e]"
+                <div className="divide-y divide-[#132a1e]/12 border-y border-[#132a1e]/12">
+                  {visibleClaims.map((claim, i) => (
+                    <div
+                      key={claim.id}
+                      className="flex items-baseline justify-between gap-4 py-3"
                     >
-                      view basis
-                    </a>
-                  </div>
-                ))
+                      <div className="flex items-baseline gap-3">
+                        <span className="text-[11px] font-semibold text-[#2d6a4f]">
+                          0{i + 1}
+                        </span>
+                        <span className="text-sm font-medium text-[#132a1e]">
+                          {claim.statement}
+                        </span>
+                      </div>
+                      <a
+                        href="#proof-and-standards"
+                        onClick={() => onHighlightDocument?.(claim.documentId)}
+                        className="shrink-0 text-xs font-semibold text-[#2d6a4f] underline decoration-[#c5a55a] underline-offset-4 hover:text-[#132a1e]"
+                      >
+                        view basis
+                      </a>
+                    </div>
+                  ))}
+                </div>
               )}
             </div>
 
             <button
               type="button"
               onClick={onEnquireBottle}
-              className="mt-7 inline-flex items-center rounded-full bg-[#132a1e] px-6 py-3 text-xs font-semibold tracking-wider text-[#faf8f2] uppercase transition hover:bg-[#2d6a4f]"
+              className="mt-8 inline-flex min-h-[46px] items-center rounded-full bg-[#132a1e] px-7 py-3 text-xs font-semibold tracking-wider text-[#faf8f2] uppercase transition hover:bg-[#2d6a4f]"
             >
               Enquire on 1 Litre Bottle
             </button>
           </div>
 
-          {/* Right: 1L Bottle on Stone Plinth + Pinned Visual Callout Pins */}
-          <div className="relative rounded-3xl border border-[#c5a55a]/40 bg-gradient-to-b from-[#f4f0e6] to-[#eae4d4] p-4 sm:p-6 lg:col-span-7">
+          {/* Right: 1L Bottle on Stone Plinth */}
+          <div className="relative border border-[#132a1e]/15 bg-[#f4f0e6] p-4 sm:p-6 lg:col-span-7">
             {hasWebGL ? (
               <BottlePlinthScene
                 edition={edition}
@@ -150,8 +154,7 @@ export function HeroProductSection({
                 reducedMotion={reducedMotion}
               />
             ) : (
-              /* Still fallback without WebGL */
-              <div className="flex h-[380px] flex-col items-center justify-center rounded-2xl border border-[#c5a55a]/30 bg-[#faf8f2] p-6 text-center">
+              <div className="flex h-[380px] flex-col items-center justify-center bg-[#faf8f2] p-6 text-center">
                 <svg
                   viewBox="0 0 180 280"
                   className="h-56 w-auto"
@@ -196,15 +199,16 @@ export function HeroProductSection({
               </div>
             )}
 
-            {/* Pinned Callout Tags over Plinth corners (Desktop) */}
             {visibleClaims.length > 0 && (
-              <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <div className="mt-4 grid grid-cols-1 gap-px border border-[#132a1e]/12 bg-[#132a1e]/12 sm:grid-cols-2">
                 {visibleClaims.slice(0, 2).map((claim) => (
                   <div
                     key={`pin-${claim.id}`}
-                    className="flex items-center justify-between rounded-xl border border-[#c5a55a]/45 bg-[#faf8f2]/92 px-3.5 py-2 text-xs"
+                    className="flex items-center justify-between bg-[#faf8f2] px-4 py-2.5 text-xs"
                   >
-                    <span className="font-medium text-[#132a1e]">{claim.shortLabel}</span>
+                    <span className="font-medium text-[#132a1e]">
+                      {claim.shortLabel}
+                    </span>
                     <a
                       href="#proof-and-standards"
                       onClick={() => onHighlightDocument?.(claim.documentId)}

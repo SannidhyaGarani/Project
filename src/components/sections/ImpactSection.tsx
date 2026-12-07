@@ -24,11 +24,11 @@ export function ImpactSection() {
 
         {/* Metrics render real numbers ONLY when a verifiable source is supplied */}
         {metrics.length > 0 && (
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="mt-14 grid grid-cols-1 border-t border-[#faf8f2]/18 md:grid-cols-3 md:divide-x md:divide-[#faf8f2]/18">
             {metrics.map((slot) => (
               <div
                 key={slot.id}
-                className="rounded-2xl border border-[#c5a55a]/35 bg-[#1c3f2e]/75 p-6"
+                className="border-b border-[#faf8f2]/18 py-6 md:border-b-0 md:px-6 md:first:pl-0 md:last:pr-0"
               >
                 <p className="label-small-caps text-[#b7d69c]">{slot.label}</p>
                 {slot.value && slot.verifiableSourceUrl ? (
